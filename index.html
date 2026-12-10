@@ -50,7 +50,7 @@
       <p class="stats-line" id="statsLine"><!--STATS_START--><strong>301</strong> game · dữ liệu đóng gói lúc triển khai (chưa đồng bộ lần nào trên máy này)<!--STATS_END--></p>
 
       <div class="toolbar">
-        <nav class="tabs" id="tabs" aria-label="Danh mục game"><!--TABS_START--><button type="button" class="tab-btn active" data-tab="all">Tất cả <span class="n">301</span></button><button type="button" class="tab-btn" data-tab="Game PC"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5h18v12H3z"/><path d="M8.5 20.5h7M12 16.5v4"/></svg>Game PC <span class="n">75</span></button><button type="button" class="tab-btn" data-tab="Game Mobile"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5h8v19H8z"/><path d="M11 18.5h2"/></svg>Game Mobile <span class="n">99</span></button><button type="button" class="tab-btn" data-tab="Game Mobile Java"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 9h11.5v3.5a5 5 0 01-5 5h-1.5a5 5 0 01-5-5V9z"/><path d="M17 10h1.6a2 2 0 010 4H17"/><path d="M8 5c0 1-1.2 1-1.2 2.2M12 5c0 1-1.2 1-1.2 2.2"/></svg>Mobile Java <span class="n">13</span></button><button type="button" class="tab-btn" data-tab="Game Web Flash"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 14h5.5l-1 8L18 10h-5.5z"/></svg>Web Flash <span class="n">47</span></button><button type="button" class="tab-btn" data-tab="Game Web H5"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 010 18M12 3a15 15 0 000 18"/></svg>Web H5 <span class="n">67</span></button><!--TABS_END--></nav>
+        <nav class="tabs" id="tabs" aria-label="Danh mục game"><!--TABS_START--><button type="button" class="moto-btn" aria-haspopup="dialog">🏍️ Moto 3D BRAWL</button><button type="button" class="tab-btn active" data-tab="all">Tất cả <span class="n">301</span></button><button type="button" class="tab-btn" data-tab="Game PC"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5h18v12H3z"/><path d="M8.5 20.5h7M12 16.5v4"/></svg>Game PC <span class="n">75</span></button><button type="button" class="tab-btn" data-tab="Game Mobile"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5h8v19H8z"/><path d="M11 18.5h2"/></svg>Game Mobile <span class="n">99</span></button><button type="button" class="tab-btn" data-tab="Game Mobile Java"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 9h11.5v3.5a5 5 0 01-5 5h-1.5a5 5 0 01-5-5V9z"/><path d="M17 10h1.6a2 2 0 010 4H17"/><path d="M8 5c0 1-1.2 1-1.2 2.2M12 5c0 1-1.2 1-1.2 2.2"/></svg>Mobile Java <span class="n">13</span></button><button type="button" class="tab-btn" data-tab="Game Web Flash"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 14h5.5l-1 8L18 10h-5.5z"/></svg>Web Flash <span class="n">47</span></button><button type="button" class="tab-btn" data-tab="Game Web H5"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 010 18M12 3a15 15 0 000 18"/></svg>Web H5 <span class="n">67</span></button><!--TABS_END--></nav>
         <div class="toolbar-row2">
           <div class="search-box">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
@@ -92,10 +92,22 @@
     </div>
   </div>
 
+  <div class="moto-modal" id="motoModal" role="dialog" aria-modal="true" aria-labelledby="motoTitle" hidden>
+    <div class="moto-modal-backdrop" data-close></div>
+    <div class="moto-modal-card">
+      <div class="moto-modal-head">
+        <h3 id="motoTitle">🏍️ Moto 3D BRAWL</h3>
+        <button type="button" class="moto-modal-close" data-close aria-label="Đóng">&times;</button>
+      </div>
+      <div class="moto-frame" id="motoFrame"></div>
+    </div>
+  </div>
+
   <div class="discover-popup" id="discoverPopup" hidden></div>
 
   <script src="render.js"></script>
   <script src="app.js"></script>
   <script src="bmc.js"></script>
+  <script src="moto.js"></script>
 </body>
 </html>

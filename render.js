@@ -202,7 +202,8 @@
 
   function tabsHtml(games, activeTab) {
     var byType = gamesByType(games);
-    var html = '<button type="button" class="tab-btn' + (activeTab === "all" ? " active" : "") +
+    var html = '<button type="button" class="moto-btn" aria-haspopup="dialog">🏍️ Moto 3D BRAWL</button>' +
+      '<button type="button" class="tab-btn' + (activeTab === "all" ? " active" : "") +
       '" data-tab="all">Tất cả <span class="n">' + games.length + "</span></button>";
     knownTypesPresent(games).forEach(function (t) {
       var count = (byType[t.key] || []).length;
