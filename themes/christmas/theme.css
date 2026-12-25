@@ -1,0 +1,29 @@
+/* Theme Giáng Sinh — thông đêm + đỏ quả châu. Chỉ ghi đè biến; class dùng chung ở shared/base.css */
+:root[data-theme="christmas"]{
+  --bg:#08110e; --panel:#0e1a15; --card:#12201a; --card-hover:#192b23;
+  --input:#15251e; --border:#273d32; --border-soft:#1b2c24;
+  --txt:#eef4ee; --txt-sec:#a6b8ab; --txt-dim:#6f8376;
+  --accent:#ff6a5c; --accent-ink:#2a0705;
+  --green:#6cc487; --green-ink:#07180d;
+  --red:#f08a7c; --red-ink:#2a0705;
+  --amber:#e4b955; --amber-ink:#221803;
+  --theme-strip-h:5px;
+  --theme-strip:repeating-linear-gradient(135deg,
+    #d8362f 0 12px, #f4f1ea 12px 18px, #1f7a47 18px 30px, #f4f1ea 30px 36px);
+  --theme-glow:radial-gradient(ellipse 70% 100% at 50% 0%, rgba(46,125,82,.22), transparent 70%);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){
+  :root[data-theme="christmas"]{
+    --bg:#f3f7f4; --panel:#ffffff; --card:#ffffff; --card-hover:#ecf3ee;
+    --input:#e9f0eb; --border:#cfdbd2; --border-soft:#e0e8e2;
+    --txt:#14231b; --txt-sec:#4a5e51; --txt-dim:#6e8075;
+    --accent:#c2271f; --accent-ink:#ffffff;
+    --green:#2c7a48; --green-ink:#ffffff;
+    --red:#b23a1c; --red-ink:#ffffff;
+    --amber:#8a6412; --amber-ink:#ffffff;
+    --theme-glow:radial-gradient(ellipse 70% 100% at 50% 0%, rgba(44,122,72,.13), transparent 70%);
+    color-scheme:light;
+  }
+}
+:root[data-theme="christmas"] .title-row h1::after{background-image:url("mark.svg")}

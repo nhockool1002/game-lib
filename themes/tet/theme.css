@@ -1,0 +1,29 @@
+/* Theme Tết — đỏ son + vàng mai. Chỉ ghi đè biến; class dùng chung ở shared/base.css */
+:root[data-theme="tet"]{
+  --bg:#150807; --panel:#1e0c0a; --card:#25100d; --card-hover:#321711;
+  --input:#2b130f; --border:#4a241b; --border-soft:#351912;
+  --txt:#fcefdf; --txt-sec:#cfad92; --txt-dim:#97745f;
+  --accent:#f6c644; --accent-ink:#2b1600;
+  --green:#a3c773; --green-ink:#131c07;
+  --red:#ff8672; --red-ink:#2a0705;
+  --amber:#f2a640; --amber-ink:#241300;
+  --theme-strip-h:5px;
+  --theme-strip:repeating-linear-gradient(90deg,
+    #c8161d 0 22px, #f6c644 22px 26px, #a30f15 26px 48px, #f6c644 48px 52px);
+  --theme-glow:radial-gradient(ellipse 70% 100% at 50% 0%, rgba(214,48,40,.26), transparent 70%);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){
+  :root[data-theme="tet"]{
+    --bg:#fff5e6; --panel:#fffdf8; --card:#ffffff; --card-hover:#fdecd3;
+    --input:#fbecd6; --border:#ecd0a6; --border-soft:#f4e1c4;
+    --txt:#3a1210; --txt-sec:#774738; --txt-dim:#98705c;
+    --accent:#c4141b; --accent-ink:#fff4d2;
+    --green:#4c7a2a; --green-ink:#ffffff;
+    --red:#a8321f; --red-ink:#ffffff;
+    --amber:#94640a; --amber-ink:#ffffff;
+    --theme-glow:radial-gradient(ellipse 70% 100% at 50% 0%, rgba(246,198,68,.3), transparent 70%);
+    color-scheme:light;
+  }
+}
+:root[data-theme="tet"] .title-row h1::after{background-image:url("mark.svg")}

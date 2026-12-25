@@ -36,6 +36,8 @@ Hoặc import repo này trên vercel.com → Deploy (Framework: Other, không c�
   (title/description/canonical/JSON-LD riêng, link tải + mật khẩu + game liên quan), và ghi lại
   `sitemap.xml` với toàn bộ URL. Mục đích: ai tìm tên một game cụ thể trên Google có trang riêng để
   trúng, thay vì phải cạnh tranh chung với 271 game khác trên trang chủ.
+- `themes/` — theme theo mùa (Giáng Sinh mặc định, Tết, Mặc định) + switcher ở đáy trang; mỗi theme một
+  thư mục, class dùng chung ở `themes/shared/`. Cách thêm theme: xem `themes/README.md`.
 - `thumbs/<slug>.jpg` — ảnh bìa theo slug tên game.
 - `og-image.png`, `favicon.svg`, `robots.txt`, `sitemap.xml`, `vercel.json` (cleanUrls, để
   `/g/<slug>` không cần đuôi `.html`) — SEO/share.

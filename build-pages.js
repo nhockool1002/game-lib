@@ -84,7 +84,7 @@ function pageHtml(game, related) {
     : "";
 
   return `<!doctype html>
-<html lang="vi">
+<html lang="vi" data-theme="christmas">
 <head>
   <script src="https://quge5.com/88/tag.min.js" data-zone="310676" async data-cfasync="false"></script>
   <meta charset="utf-8">
@@ -106,6 +106,8 @@ function pageHtml(game, related) {
   <script type="application/ld+json">${JSON.stringify(breadcrumbLd)}</script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Be+Vietnam+Pro:wght@700;800&display=swap">
   <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../themes/themes.css">
+  <script src="../themes/themes.js"></script>
   <style>
     .gpage{max-width:640px; margin:0 auto; padding:24px 20px 48px}
     .gpage .back{font-size:13px; color:var(--txt-dim); text-decoration:none}

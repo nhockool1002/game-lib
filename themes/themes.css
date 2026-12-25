@@ -1,0 +1,6 @@
+/* Điểm vào duy nhất của hệ theme — mỗi trang chỉ cần link file này.
+   Thêm theme mới: tạo thư mục themes/<id>/theme.css rồi thêm 1 dòng @import ở đây
+   (và 1 mục trong THEMES của themes.js). Xem themes/README.md. */
+@import url("shared/base.css");
+@import url("christmas/theme.css");
+@import url("tet/theme.css");

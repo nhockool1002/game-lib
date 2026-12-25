@@ -1,0 +1,73 @@
+/* Class dùng chung cho mọi theme: switcher, canvas hiệu ứng, và các "móc" trang trí.
+   Theme riêng chỉ khai báo biến màu + vài biến --theme-* bên dưới, không cần viết lại class. */
+
+:root{
+  --theme-strip:none;      /* dải trang trí trên cùng trang (gradient) */
+  --theme-strip-h:0px;
+  --theme-glow:none;       /* quầng sáng nền phía trên (gradient) */
+  --theme-fx-opacity:1;    /* độ đậm chung của canvas hiệu ứng */
+}
+
+body{
+  background-image:var(--theme-glow);
+  background-repeat:no-repeat;
+  background-size:100% 520px;
+  /* chừa chỗ cho switcher cố định ở đáy */
+  padding-bottom:calc(60px + env(safe-area-inset-bottom, 0px));
+}
+body::before{
+  content:""; display:block; height:var(--theme-strip-h);
+  background:var(--theme-strip);
+}
+
+/* Biểu tượng nhỏ cạnh tiêu đề — theme đặt background-image cho .theme-mark */
+.title-row h1::after{
+  content:""; display:none; width:1.05em; height:1.05em; margin-left:.35em;
+  vertical-align:-.16em; background:center/contain no-repeat;
+}
+:root[data-theme]:not([data-theme="default"]) .title-row h1::after{display:inline-block}
+
+/* Canvas hiệu ứng (tuyết, cánh hoa…) — không bao giờ chặn thao tác */
+.theme-fx{
+  position:fixed; inset:0; width:100%; height:100%;
+  pointer-events:none; z-index:4; opacity:var(--theme-fx-opacity);
+}
+@media (prefers-reduced-motion: reduce){ .theme-fx{display:none} }
+@media print{ .theme-fx, .theme-switcher{display:none !important} }
+
+/* Switcher — nằm dưới cùng màn hình, giữa */
+.theme-switcher{
+  position:fixed; left:50%; translate:-50% 0; z-index:25;
+  bottom:calc(14px + env(safe-area-inset-bottom, 0px));
+  display:flex; gap:2px; padding:4px;
+  background:var(--panel);
+  background:color-mix(in srgb, var(--panel) 92%, transparent);
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  border:1px solid var(--border); border-radius:999px;
+  box-shadow:0 6px 22px rgba(0,0,0,.28);
+  max-width:calc(100vw - 28px);
+}
+.theme-switcher__btn{
+  font:inherit; font-size:12.5px; font-weight:600; line-height:1;
+  display:flex; align-items:center; justify-content:center; gap:6px;
+  min-width:40px; height:36px; padding:0 13px;
+  color:var(--txt-sec); background:none; border:0; border-radius:999px;
+  cursor:pointer; white-space:nowrap; -webkit-tap-highlight-color:transparent;
+  transition:background-color .15s, color .15s;
+}
+.theme-switcher__btn svg{width:17px; height:17px; flex:none}
+.theme-switcher__btn:hover{color:var(--txt)}
+.theme-switcher__btn:focus-visible{outline:2px solid var(--accent); outline-offset:1px}
+.theme-switcher__btn[aria-pressed="true"]{background:var(--accent); color:var(--accent-ink)}
+@media (pointer:coarse){ .theme-switcher__btn{height:40px; min-width:44px} }
+@media (max-width:480px){
+  .theme-switcher__btn{padding:0 11px}
+  .theme-switcher__label{
+    position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap;
+  }
+}
+
+/* Popup gợi ý vốn nằm đáy-trái: đẩy lên trên switcher khi màn hình hẹp để không đè nhau */
+@media (max-width:1000px){
+  .discover-popup{bottom:calc(70px + env(safe-area-inset-bottom, 0px))}
+}
